@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoTrack - Test Suite</title>
+    <style>
+        body { font-family: monospace; background: #020617; color: #f8fafc; padding: 2rem; }
+        h1 { border-bottom: 1px solid #334155; padding-bottom: 1rem; }
+        .pass { color: #10b981; margin: 0.5rem 0; font-size: 1.1rem; }
+        .fail { color: #ef4444; margin: 0.5rem 0; font-size: 1.1rem; font-weight: bold; }
+        .details { color: #94a3b8; font-size: 0.9rem; margin-left: 2rem; }
+        #summary { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #334155; }
+    </style>
+</head>
+<body>
+    <h1>EcoTrack Test Suite 🧪</h1>
+    <div id="test-results"></div>
+    <div id="summary"></div>
+
+    <!-- Run tests as a module -->
+    <script type="module" src="js/tests/carbonLogic.test.js"></script>
+</body>
+</html>

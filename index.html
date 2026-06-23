@@ -6,80 +6,86 @@
     <title>EcoTrack - Carbon Footprint Platform</title>
     <meta name="description" content="Track, understand, and reduce your carbon footprint with EcoTrack.">
     <link rel="stylesheet" href="css/style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest" defer></script>
+    <script type="module" src="js/app.js" defer></script>
 </head>
 <body>
     <div class="app-container">
         <header class="glass-header">
             <div class="logo">
-                <i data-lucide="leaf"></i>
+                <i data-lucide="leaf" aria-hidden="true"></i>
                 <span>EcoTrack</span>
             </div>
-            <nav>
-                <button class="nav-btn active" data-target="dashboard">Dashboard</button>
-                <button class="nav-btn" data-target="calculator">Calculator</button>
-                <button class="nav-btn" data-target="actions">Action Plan</button>
+            <nav role="tablist" aria-label="Main Navigation">
+                <button class="nav-btn active" role="tab" aria-selected="true" aria-controls="dashboard" id="tab-dashboard" data-target="dashboard">Dashboard</button>
+                <button class="nav-btn" role="tab" aria-selected="false" aria-controls="calculator" id="tab-calculator" data-target="calculator">Calculator</button>
+                <button class="nav-btn" role="tab" aria-selected="false" aria-controls="actions" id="tab-actions" data-target="actions">Action Plan</button>
             </nav>
         </header>
 
         <main class="content-area">
             <!-- Dashboard View -->
-            <section id="dashboard" class="view-section active">
+            <section id="dashboard" class="view-section active" role="tabpanel" aria-labelledby="tab-dashboard">
                 <div class="hero-section glass-panel">
                     <h1>Your Environmental Impact</h1>
                     <p>Track your footprint. Make a difference.</p>
                 </div>
 
                 <div class="stats-grid">
-                    <div class="stat-card glass-panel">
-                        <div class="stat-icon"><i data-lucide="cloud"></i></div>
+                    <div class="stat-card glass-panel" aria-labelledby="stat-total">
+                        <div class="stat-icon"><i data-lucide="cloud" aria-hidden="true"></i></div>
                         <div class="stat-info">
-                            <h3>Total Footprint</h3>
-                            <p id="total-footprint-display">0 <span class="unit">kg CO₂e/yr</span></p>
+                            <h3 id="stat-total">Total Footprint</h3>
+                            <p id="total-footprint-display" aria-live="polite">0 <span class="unit">kg CO₂e/yr</span></p>
                         </div>
                     </div>
-                    <div class="stat-card glass-panel">
-                        <div class="stat-icon"><i data-lucide="globe"></i></div>
+                    <div class="stat-card glass-panel" aria-labelledby="stat-average">
+                        <div class="stat-icon"><i data-lucide="globe" aria-hidden="true"></i></div>
                         <div class="stat-info">
-                            <h3>Global Average</h3>
+                            <h3 id="stat-average">Global Average</h3>
                             <p>4,700 <span class="unit">kg CO₂e/yr</span></p>
                         </div>
                     </div>
-                    <div class="stat-card glass-panel">
-                        <div class="stat-icon"><i data-lucide="award"></i></div>
+                    <div class="stat-card glass-panel" aria-labelledby="stat-level">
+                        <div class="stat-icon"><i data-lucide="award" aria-hidden="true"></i></div>
                         <div class="stat-info">
-                            <h3>Your Level</h3>
-                            <p id="user-level-display">Beginner</p>
+                            <h3 id="stat-level">Your Level</h3>
+                            <p id="user-level-display" aria-live="polite">Beginner</p>
                         </div>
                     </div>
+                </div>
+                
+                <!-- Insights / Problem Statement alignment -->
+                <div id="insight-container" class="insight-panel glass-panel hidden" aria-live="polite">
+                    <h3 id="insight-message"></h3>
                 </div>
 
                 <div class="chart-container glass-panel">
                     <h2>Emissions Breakdown</h2>
-                    <div class="bar-chart" id="emissions-chart">
-                        <!-- Bars injected by JS -->
+                    <div class="bar-chart" id="emissions-chart" aria-label="Bar chart showing breakdown of emissions">
+                        <!-- Bars injected by JS securely -->
                     </div>
                 </div>
             </section>
 
             <!-- Calculator View -->
-            <section id="calculator" class="view-section hidden">
+            <section id="calculator" class="view-section hidden" role="tabpanel" aria-labelledby="tab-calculator">
                 <div class="glass-panel form-panel">
                     <h2>Calculate Your Footprint</h2>
                     <p class="subtitle">Enter your details to estimate your annual emissions.</p>
                     
                     <form id="calc-form">
                         <div class="form-group">
-                            <label><i data-lucide="car"></i> Transport (Miles driven per week)</label>
+                            <label for="input-transport"><i data-lucide="car" aria-hidden="true"></i> Transport (Miles driven per week)</label>
                             <input type="number" id="input-transport" min="0" placeholder="e.g. 150" required>
                         </div>
                         <div class="form-group">
-                            <label><i data-lucide="zap"></i> Electricity (kWh per month)</label>
+                            <label for="input-energy"><i data-lucide="zap" aria-hidden="true"></i> Electricity (kWh per month)</label>
                             <input type="number" id="input-energy" min="0" placeholder="e.g. 300" required>
                         </div>
                         <div class="form-group">
-                            <label><i data-lucide="utensils"></i> Diet Type</label>
+                            <label for="input-diet"><i data-lucide="utensils" aria-hidden="true"></i> Diet Type</label>
                             <select id="input-diet" required>
                                 <option value="meat-heavy">Meat Heavy</option>
                                 <option value="average" selected>Average</option>
@@ -88,7 +94,7 @@
                             </select>
                         </div>
                         <div class="form-group">
-                            <label><i data-lucide="plane"></i> Flights (Short haul flights per year)</label>
+                            <label for="input-flights"><i data-lucide="plane" aria-hidden="true"></i> Flights (Short haul flights per year)</label>
                             <input type="number" id="input-flights" min="0" placeholder="e.g. 2" required>
                         </div>
                         <button type="submit" class="btn-primary">Calculate & Save</button>
@@ -97,18 +103,16 @@
             </section>
 
             <!-- Actions View -->
-            <section id="actions" class="view-section hidden">
+            <section id="actions" class="view-section hidden" role="tabpanel" aria-labelledby="tab-actions">
                 <div class="glass-panel">
                     <h2>Your Action Plan</h2>
                     <p class="subtitle">Simple steps to reduce your impact.</p>
                     <div class="action-list" id="action-list">
-                        <!-- Action items injected by JS -->
+                        <!-- Action items injected by JS securely -->
                     </div>
                 </div>
             </section>
         </main>
     </div>
-
-    <script type="module" src="js/app.js"></script>
 </body>
 </html>
